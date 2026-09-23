@@ -12,8 +12,9 @@
 
 **Qué no se puede validar en el simulador:** ESP-NOW, alcance real de radio, consumo de energía, grado IP54 ni la precisión de los sensores. Estos aspectos se sustentan con las hojas de datos y la literatura citada en el diseño.
 
-- Versión de Packet Tracer: [PENDIENTE: p. ej., 8.2.2]
+- Versión de Packet Tracer: Packet Tracer 9.0.1
 - Archivo de simulación: [Refuerzo.pkt](https://raw.githubusercontent.com/wiki/laurareyma/IoT-Connectivity/Refuerzo.pkt) (descarga; se abre con Cisco Packet Tracer)
+- Video de la demostración: [video-conectividad-ra23.mp4](https://raw.githubusercontent.com/wiki/laurareyma/IoT-Connectivity/videos/video-conectividad-ra23.mp4) (5 min)
 
 ---
 

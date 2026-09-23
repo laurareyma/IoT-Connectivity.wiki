@@ -4,6 +4,10 @@ Esta wiki documenta el diseño y la validación de la capa de conectividad del s
 
 El diseño del nodo (sensores, lógica de fusión, esquemático y tablero local) está en la [wiki del Challenge](https://github.com/laurareyma/IoT/wiki).
 
+## 🎥 Video
+
+[Video de diseño y validación (5 min)](https://raw.githubusercontent.com/wiki/laurareyma/IoT-Connectivity/videos/video-conectividad-ra23.mp4): componentes del ecosistema y demostración en Cisco Packet Tracer.
+
 ## 📂 Índice
 
 1. [Diseño de conectividad](02e-Diseno-Conectividad): criterios, tipos de red y protocolos, ecosistema IoT, diagrama de bloques, topología, MQTT, diagrama de secuencia, seguridad y estándares
