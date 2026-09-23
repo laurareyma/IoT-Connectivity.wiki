@@ -15,7 +15,7 @@ El diseño del nodo (sensores, lógica de fusión, esquemático y tablero local)
 
 | Integrante | Rol en RA#2.3 |
 |---|---|
-| Laura Vanesa Reyes Martínez | [PENDIENTE: diseño / validación] |
-| Ana María Cordero Escobar | [PENDIENTE: diseño / validación] |
+| Laura Vanesa Reyes Martínez | Diseño |
+| Ana María Cordero Escobar | Validación |
 
 *Internet de las Cosas · Facultad de Ingeniería · Universidad de La Sabana · 2026-2*
