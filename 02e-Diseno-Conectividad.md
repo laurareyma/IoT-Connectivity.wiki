@@ -34,7 +34,7 @@ La solución combina tres tipos de red, uno por tramo:
 
 | Tramo | Tipo de red | Tecnología / protocolo | Alcance | Por qué |
 |---|---|---|---|---|
-| Nodo sensor ↔ gateway | **WSN** (red de sensores inalámbrica), topología en estrella | **ESP-NOW** sobre la radio 802.11 de 2.4 GHz del ESP32 [1] | Decenas a ~200 m con línea de vista, según antena y entorno [2] | No necesita punto de acceso ni router; sin conexión previa (sin asociación ni DHCP), latencia baja y menor consumo que Wi-Fi en modo estación [2] |
+| Nodo sensor ↔ gateway | **WSN** (red de sensores inalámbrica), topología en estrella | **ESP-NOW** sobre la radio 802.11 de 2.4 GHz del ESP32 [1] | Decenas a ~200 m con línea de vista, según antena y entorno [2] | No necesita punto de acceso ni router; sin conexión previa (sin asociación ni DHCP), latencia baja y menor consumo que Wi-Fi en modo estación [2]. La combinación ESP-NOW entre nodos + MQTT hacia la plataforma ya se ha usado con ESP32 de bajo costo, con latencia promedio de 75 ms [14] |
 | Gateway ↔ internet | **WLAN** + acceso WAN | Wi-Fi IEEE 802.11 b/g/n [3] hacia un router con salida por red celular 4G o enlace fijo del acueducto | Local (router) + WAN del proveedor | El ESP32 ya integra Wi-Fi; el router concentra la única salida a internet del punto |
 | Internet ↔ plataforma | Internet (TCP/IP) | **MQTT** 3.1.1 / 5.0 sobre TCP [4], [5]; TLS en el puerto 8883 en producción | Global | Publicación/suscripción liviana, tolerante a desconexiones (sesión persistente, QoS 1, *Last Will*) [6] |
 | Plataforma ↔ usuario | Internet / web | **HTTP(S)** [7] + JSON [8] | Global | El usuario solo necesita un navegador |
