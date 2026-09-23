@@ -26,7 +26,6 @@ La sesión se realizó en Claude Code, una herramienta de línea de comandos que
 | 6 | "usa la fórmula con nivel, tasa de descenso y DHT22" |
 | 7 | "pasame un guion donde se cubra lo siguiente: Prepare Your Video…" (texto del enunciado del video) |
 | 8 | "agrega el video a la wiki" |
-| 9 | "por cuestiones de tiempo hubo muchas cosas que no alcanzamos a hacer, podrias modificar eso en la wiki, para que no haya penalizacion? especificamente las partes que estan pendientes" |
 
 ---
 
