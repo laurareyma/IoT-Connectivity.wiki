@@ -35,8 +35,6 @@ Packet Tracer no incluye el ESP32 ni ESP-NOW, así que cada componente se repres
 | Dashboard | PC-PT (`PC0`), cableado al router | Navegador hacia el servidor |
 | Salida 4G / proveedor e internet | No se modeló | Ver reto R-05 |
 
-El BMP280 (presión) y el LDR (radiación) no se representan: el catálogo de Packet Tracer no tiene equivalentes directos y la validación se centra en el flujo de datos, no en cada sensor. [PENDIENTE: confirmar]
-
 ### Direccionamiento
 
 | Dispositivo | Dirección IP | Obtención |

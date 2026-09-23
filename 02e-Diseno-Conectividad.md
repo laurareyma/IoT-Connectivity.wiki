@@ -96,8 +96,6 @@ flowchart TB
     subgraph BASE["Nodo base (hardware común, ×3: A, B, C)"]
         S1[HC-SR04<br/>nivel de agua]
         S2[DHT22<br/>temp. y humedad]
-        S3[BMP280<br/>presión atmosférica]
-        S4[LDR<br/>proxy radiación]
         MCU["ESP32<br/>lógica de fusión + control de alerta<br/>RTC · score de riesgo ponderado"]
         OUT1[LCD 16x2 I2C]
         OUT2["LEDs (x3) semáforo"]
@@ -105,8 +103,6 @@ flowchart TB
         TX["Emisor ESP-NOW<br/>(solo si rol = sensor)"]
         S1 --> MCU
         S2 --> MCU
-        S3 --> MCU
-        S4 --> MCU
         MCU --> OUT1
         MCU --> OUT2
         MCU --> OUT3
@@ -136,7 +132,7 @@ flowchart TB
 
 ### Justificación de hardware idéntico en los 3 nodos
 
-Se optó por replicar el mismo BOM completo (HC-SR04, DHT22, BMP280, LDR, LCD, LEDs, buzzer) en los tres nodos, en vez de simplificar el nodo-gateway:
+Se optó por replicar el mismo BOM completo (HC-SR04, DHT22, LCD, LEDs, buzzer) en los tres nodos, en vez de simplificar el nodo-gateway:
 
 - **Escalabilidad**: mantiene el patrón "una red distribuida de captura en distintos puntos" que exige la actividad, en vez de degradar a 2 nodos de medición + 1 concentrador puro.
 - **Redundancia**: si un nodo falla, los otros dos siguen midiendo; cualquier nodo puede asumir el rol de gateway.
@@ -210,15 +206,12 @@ Ejemplo: `sabana/tabio-vereda-rio-frio/A/lectura`. La plataforma se suscribe a `
   "nivel_cm": 42.3,
   "temp_c": 23.1,
   "hr_pct": 48.0,
-  "pres_hpa": 752.4,
-  "ldr": 3120,
-  "evap_idx": 0.61,
   "riesgo": 0.58,
   "estado": "PRECAUCION"
 }
 ```
 
-Los campos coinciden con las variables y el índice de riesgo de la [lógica de fusión](https://github.com/laurareyma/IoT/wiki/02c-Arquitectura-y-Logica-de-Fusion#3-lógica-de-fusión). Un sensor sin dato válido se envía como `null` (JSON no admite `NaN`) [8]. El payload pesa ~260 bytes. La estructura binaria que viaja por ESP-NOW lleva los mismos campos numéricos sin nombres y cabe en el máximo de 250 bytes de una trama ESP-NOW [1]; el gateway la convierte a JSON.
+Los campos corresponden a las variables que mide cada nodo (nivel de agua con el HC-SR04, temperatura y humedad con el DHT22) y al índice de riesgo que calcula la [lógica de fusión](https://github.com/laurareyma/IoT/wiki/02c-Arquitectura-y-Logica-de-Fusion#3-lógica-de-fusión). Un sensor sin dato válido se envía como `null` (JSON no admite `NaN`) [8]. El payload pesa ~170 bytes sin espacios. La estructura binaria que viaja por ESP-NOW lleva los mismos campos numéricos sin nombres y cabe en el máximo de 250 bytes de una trama ESP-NOW [1]; el gateway la convierte a JSON.
 
 ---
 
