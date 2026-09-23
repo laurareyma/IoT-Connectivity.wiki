@@ -206,12 +206,32 @@ Ejemplo: `sabana/tabio-vereda-rio-frio/A/lectura`. La plataforma se suscribe a `
   "nivel_cm": 42.3,
   "temp_c": 23.1,
   "hr_pct": 48.0,
+  "evap_idx": 0.52,
   "riesgo": 0.58,
   "estado": "PRECAUCION"
 }
 ```
 
-Los campos corresponden a las variables que mide cada nodo (nivel de agua con el HC-SR04, temperatura y humedad con el DHT22) y al índice de riesgo que calcula la [lógica de fusión](https://github.com/laurareyma/IoT/wiki/02c-Arquitectura-y-Logica-de-Fusion#3-lógica-de-fusión). Un sensor sin dato válido se envía como `null` (JSON no admite `NaN`) [8]. El payload pesa ~170 bytes sin espacios. La estructura binaria que viaja por ESP-NOW lleva los mismos campos numéricos sin nombres y cabe en el máximo de 250 bytes de una trama ESP-NOW [1]; el gateway la convierte a JSON.
+Los campos corresponden a las variables que mide cada nodo (nivel de agua con el HC-SR04, temperatura y humedad con el DHT22) y a los índices de evaporación y de riesgo de la sección 7.1. Un sensor sin dato válido se envía como `null` (JSON no admite `NaN`) [8]. El payload pesa ~190 bytes sin espacios. La estructura binaria que viaja por ESP-NOW lleva los mismos campos numéricos sin nombres y cabe en el máximo de 250 bytes de una trama ESP-NOW [1]; el gateway la convierte a JSON.
+
+
+### 7.1 Índice de riesgo con los sensores de RA#2.3
+
+Cada nodo calcula el riesgo antes de enviarlo, con la misma estructura de la [lógica de fusión del Challenge](https://github.com/laurareyma/IoT/wiki/02c-Arquitectura-y-Logica-de-Fusion#3-lógica-de-fusión) pero solo con el HC-SR04 y el DHT22. En el Challenge el índice de evaporación también usaba el LDR; aquí ese factor se retira y el índice se calcula solo con temperatura y humedad:
+
+```
+riesgo = 0.5·(1 − n) + 0.3·t + 0.2·e
+
+n  = nivel_cm / TANQUE_ALTURA_CM                      (HC-SR04, 0 = vacío, 1 = lleno)
+t  = tasa de descenso en la ventana móvil, en [0, 1]  (HC-SR04)
+fT = clamp((T − 10) / 25, 0, 1)                       (DHT22, temperatura)
+fH = clamp((100 − HR) / 100, 0, 1)                    (DHT22, humedad)
+e  = (fT + fH) / 2
+```
+
+Los pesos, umbrales y la persistencia no cambian: PRECAUCION con riesgo > 0.40 y ALERTA con riesgo > 0.65 durante 3 muestras seguidas, con histéresis de 0.05. Como sin el término de nivel el riesgo máximo es 0.3 + 0.2 = 0.50, el clima por sí solo sigue sin disparar la alerta.
+
+**Ejemplo (el payload anterior):** nivel 42.3 cm en un tanque de 100 cm → n = 0.42; T = 23.1 °C → fT = 0.52; HR = 48 % → fH = 0.52; e = 0.52; con una tasa de descenso t = 0.62 → riesgo = 0.29 + 0.19 + 0.10 = **0.58** → PRECAUCION.
 
 ---
 
